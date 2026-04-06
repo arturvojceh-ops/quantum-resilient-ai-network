@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum-Resilient AI Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @keyframes quantum {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        .quantum-animation {
+            animation: quantum 3s infinite linear;
+        }
+        
+        .quantum-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .quantum-text {
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .quantum-border {
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(45deg, #00ffff, #ff00ff) border-box;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Navigation -->
+    <nav class="quantum-gradient shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="quantum-animation w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                        <span class="text-purple-600 font-bold">Q</span>
+                    </div>
+                    <h1 class="text-2xl font-bold quantum-text">Quantum-Resilient AI Network</h1>
+                </div>
+                <div class="flex space-x-6">
+                    <button onclick="showSection('dashboard')" class="hover:text-cyan-400 transition">Dashboard</button>
+                    <button onclick="showSection('crypto')" class="hover:text-cyan-400 transition">Cryptography</button>
+                    <button onclick="showSection('ai')" class="hover:text-cyan-400 transition">AI Network</button>
+                    <button onclick="showSection('blockchain')" class="hover:text-cyan-400 transition">Blockchain</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="glass-effect rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-2">Active Models</h3>
+                    <p class="text-3xl font-bold text-cyan-400">24</p>
+                    <p class="text-sm text-gray-400">+3 this week</p>
+                </div>
+                <div class="glass-effect rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-2">Training Rounds</h3>
+                    <p class="text-3xl font-bold text-purple-400">156</p>
+                    <p class="text-sm text-gray-400">12 active</p>
+                </div>
+                <div class="glass-effect rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-2">Quantum Security</h3>
+                    <p class="text-3xl font-bold text-green-400">256-bit</p>
+                    <p class="text-sm text-gray-400">Post-quantum ready</p>
+                </div>
+                <div class="glass-effect rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-2">Network Nodes</h3>
+                    <p class="text-3xl font-bold text-yellow-400">42</p>
+                    <p class="text-sm text-gray-400">100% uptime</p>
+                </div>
+            </div>
+
+            <!-- Performance Chart -->
+            <div class="glass-effect rounded-lg p-6 mb-8">
+                <h3 class="text-xl font-semibold mb-4">Network Performance</h3>
+                <canvas id="performanceChart" width="400" height="200"></canvas>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="glass-effect rounded-lg p-6">
+                <h3 class="text-xl font-semibold mb-4">Recent Activity</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-3 bg-gray-800 rounded">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                            <span>Model training completed</span>
+                        </div>
+                        <span class="text-sm text-gray-400">2 minutes ago</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-800 rounded">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                            <span>New node joined network</span>
+                        </div>
+                        <span class="text-sm text-gray-400">15 minutes ago</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-800 rounded">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                            <span>Quantum key exchange completed</span>
+                        </div>
+                        <span class="text-sm text-gray-400">1 hour ago</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cryptography Section -->
+        <section id="crypto" class="section hidden">
+            <div class="glass-effect rounded-lg p-6 mb-8">
+                <h2 class="text-2xl font-bold mb-6 quantum-text">Quantum-Resistant Cryptography</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Key Generation -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold">Generate Quantum Keys</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Algorithm</label>
+                                <select id="algorithm" class="w-full p-2 bg-gray-800 rounded border border-gray-700">
+                                    <option value="kyber1024">Kyber-1024</option>
+                                    <option value="dilithium5">Dilithium-5</option>
+                                    <option value="falcon1024">Falcon-1024</option>
+                                    <option value="ntru">NTRU</option>
+                                    <option value="classic_mceliece">Classic McEliece</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Security Level</label>
+                                <select id="securityLevel" class="w-full p-2 bg-gray-800 rounded border border-gray-700">
+                                    <option value="128">128-bit</option>
+                                    <option value="192">192-bit</option>
+                                    <option value="256">256-bit</option>
+                                </select>
+                            </div>
+                            <button onclick="generateKeyPair()" class="w-full quantum-gradient text-white py-2 px-4 rounded hover:opacity-90 transition">
+                                Generate Key Pair
+                            </button>
+                        </div>
+                        
+                        <div id="keyResults" class="hidden mt-4 p-4 bg-gray-800 rounded">
+                            <h4 class="font-semibold mb-2">Generated Keys:</h4>
+                            <div class="space-y-2">
+                                <div>
+                                    <span class="text-sm text-gray-400">Public Key:</span>
+                                    <div id="publicKey" class="text-xs font-mono break-all"></div>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-gray-400">Secret Key:</span>
+                                    <div id="secretKey" class="text-xs font-mono break-all"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Encryption/Decryption -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold">Test Encryption</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Message</label>
+                                <textarea id="message" class="w-full p-2 bg-gray-800 rounded border border-gray-700" rows="3" placeholder="Enter your message..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Public Key</label>
+                                <textarea id="encryptPublicKey" class="w-full p-2 bg-gray-800 rounded border border-gray-700" rows="3" placeholder="Enter public key..."></textarea>
+                            </div>
+                            <button onclick="encryptMessage()" class="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition">
+                                Encrypt Message
+                            </button>
+                        </div>
+                        
+                        <div id="encryptResults" class="hidden mt-4 p-4 bg-gray-800 rounded">
+                            <h4 class="font-semibold mb-2">Encrypted Result:</h4>
+                            <div id="ciphertext" class="text-xs font-mono break-all"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Benchmark -->
+            <div class="glass-effect rounded-lg p-6">
+                <h3 class="text-xl font-semibold mb-4">Performance Benchmark</h3>
+                <button onclick="runBenchmark()" class="bg-purple-600 text-white py-2 px-4 rounded hover:bg-purple-700 transition mb-4">
+                    Run Benchmark
+                </button>
+                <div id="benchmarkResults" class="hidden">
+                    <canvas id="benchmarkChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Network Section -->
+        <section id="ai" class="section hidden">
+            <div class="glass-effect rounded-lg p-6 mb-8">
+                <h2 class="text-2xl font-bold mb-6 quantum-text">Federated AI Network</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Model Registration -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold">Register New Model</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Model Name</label>
+                                <input type="text" id="modelName" class="w-full p-2 bg-gray-800 rounded border border-gray-700" placeholder="Enter model name...">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Model Type</label>
+                                <select id="modelType" class="w-full p-2 bg-gray-800 rounded border border-gray-700">
+                                    <option value="neural_network">Neural Network</option>
+                                    <option value="random_forest">Random Forest</option>
+                                    <option value="svm">Support Vector Machine</option>
+                                    <option value="quantum_ml">Quantum ML</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Privacy Level</label>
+                                <select id="privacyLevel" class="w-full p-2 bg-gray-800 rounded border border-gray-700">
+                                    <option value="low">Low (ε=10.0)</option>
+                                    <option value="medium">Medium (ε=1.0)</option>
+                                    <option value="high">High (ε=0.1)</option>
+                                    <option value="maximum">Maximum (ε=0.01)</option>
+                                </select>
+                            </div>
+                            <button onclick="registerModel()" class="w-full quantum-gradient text-white py-2 px-4 rounded hover:opacity-90 transition">
+                                Register Model
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Training Status -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold">Training Status</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-gray-800 rounded">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span>Model Alpha</span>
+                                    <span class="text-green-400">Training</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div class="bg-green-400 h-2 rounded-full" style="width: 75%"></div>
+                                </div>
+                                <div class="flex justify-between text-sm text-gray-400 mt-1">
+                                    <span>Round 3</span>
+                                    <span>75% complete</span>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 bg-gray-800 rounded">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span>Model Beta</span>
+                                    <span class="text-blue-400">Aggregating</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div class="bg-blue-400 h-2 rounded-full" style="width: 45%"></div>
+                                </div>
+                                <div class="flex justify-between text-sm text-gray-400 mt-1">
+                                    <span>Round 2</span>
+                                    <span>45% complete</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blockchain Section -->
+        <section id="blockchain" class="section hidden">
+            <div class="glass-effect rounded-lg p-6">
+                <h2 class="text-2xl font-bold mb-6 quantum-text">Quantum Blockchain</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Smart Contract Interaction -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold">Smart Contract</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Contract Address</label>
+                                <input type="text" id="contractAddress" class="w-full p-2 bg-gray-800 rounded border border-gray-700" placeholder="0x..." value="0x1234567890123456789012345678901234567890">
+                            </div>
+                            <button onclick="connectContract()" class="w-full quantum-gradient text-white py-2 px-4 rounded hover:opacity-90 transition">
+                                Connect to Contract
+                            </button>
+                        </div>
+                        
+                        <div id="contractInfo" class="hidden mt-4 p-4 bg-gray-800 rounded">
+                            <h4 class="font-semibold mb-2">Contract Information:</h4>
+                            <div class="space-y-2 text-sm">
+                                <div>Total Models: <span id="totalModels" class="text-cyan-400">0</span></div>
+                                <div>Active Rounds: <span id="activeRounds" class="text-green-400">0</span></div>
+                                <div>Quantum Security Level: <span id="quantumLevel" class="text-purple-400">256-bit</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transaction History -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold">Recent Transactions</h3>
+                        <div class="space-y-2">
+                            <div class="p-3 bg-gray-800 rounded">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Model Registration</span>
+                                    <span class="text-xs text-gray-400">2 min ago</span>
+                                </div>
+                                <div class="text-xs text-gray-400">Tx: 0x1234...5678</div>
+                            </div>
+                            <div class="p-3 bg-gray-800 rounded">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Training Round</span>
+                                    <span class="text-xs text-gray-400">5 min ago</span>
+                                </div>
+                                <div class="text-xs text-gray-400">Tx: 0xabcd...efgh</div>
+                            </div>
+                            <div class="p-3 bg-gray-800 rounded">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Model Update</span>
+                                    <span class="text-xs text-gray-400">8 min ago</span>
+                                </div>
+                                <div class="text-xs text-gray-400">Tx: 0x9876...5432</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="quantum-gradient mt-16 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm">© 2024 Quantum-Resilient AI Network. Securing the future of decentralized AI.</p>
+        </div>
+    </footer>
+
+    <script>
+        let quantumWasm = null;
+        let performanceChart = null;
+        let benchmarkChart = null;
+
+        // Initialize WebAssembly
+        async function initWasm() {
+            try {
+                const wasmModule = await import('./pkg/quantum_resilient_ai_network.js');
+                await wasmModule.default();
+                quantumWasm = wasmModule;
+                console.log('Quantum WebAssembly initialized successfully');
+            } catch (error) {
+                console.error('Failed to initialize WebAssembly:', error);
+            }
+        }
+
+        // Section navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+        }
+
+        // Initialize performance chart
+        function initPerformanceChart() {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            performanceChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+                    datasets: [{
+                        label: 'Network Latency (ms)',
+                        data: [12, 15, 11, 14, 13, 10],
+                        borderColor: 'rgb(75, 192, 192)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        tension: 0.1
+                    }, {
+                        label: 'Throughput (req/s)',
+                        data: [850, 920, 880, 950, 910, 980],
+                        borderColor: 'rgb(153, 102, 255)',
+                        backgroundColor: 'rgba(153, 102, 255, 0.2)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'white'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: 'white'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: 'white'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Cryptography functions
+        async function generateKeyPair() {
+            if (!quantumWasm) {
+                alert('WebAssembly not initialized');
+                return;
+            }
+
+            const algorithm = document.getElementById('algorithm').value;
+            const securityLevel = document.getElementById('securityLevel').value;
+            
+            try {
+                const crypto = new quantumWasm.QuantumWebAssembly(algorithm, securityLevel);
+                const keypair = crypto.generateKeyPair();
+                
+                document.getElementById('publicKey').textContent = keypair.public_key;
+                document.getElementById('secretKey').textContent = keypair.secret_key;
+                document.getElementById('keyResults').classList.remove('hidden');
+            } catch (error) {
+                alert('Key generation failed: ' + error);
+            }
+        }
+
+        async function encryptMessage() {
+            if (!quantumWasm) {
+                alert('WebAssembly not initialized');
+                return;
+            }
+
+            const message = document.getElementById('message').value;
+            const publicKey = document.getElementById('encryptPublicKey').value;
+            
+            if (!message || !publicKey) {
+                alert('Please enter both message and public key');
+                return;
+            }
+
+            try {
+                const algorithm = document.getElementById('algorithm').value;
+                const securityLevel = document.getElementById('securityLevel').value;
+                const crypto = new quantumWasm.QuantumWebAssembly(algorithm, securityLevel);
+                
+                const messageBytes = new TextEncoder().encode(message);
+                const publicKeyBytes = new Uint8Array(publicKey.match(/.{1,2}/g).map(byte => parseInt(byte, 16)));
+                
+                const result = crypto.encrypt(messageBytes, publicKeyBytes);
+                
+                document.getElementById('ciphertext').textContent = Array.from(result.ciphertext).map(b => b.toString(16).padStart(2, '0')).join('');
+                document.getElementById('encryptResults').classList.remove('hidden');
+            } catch (error) {
+                alert('Encryption failed: ' + error);
+            }
+        }
+
+        async function runBenchmark() {
+            if (!quantumWasm) {
+                alert('WebAssembly not initialized');
+                return;
+            }
+
+            try {
+                const algorithm = document.getElementById('algorithm').value;
+                const securityLevel = document.getElementById('securityLevel').value;
+                const crypto = new quantumWasm.QuantumWebAssembly(algorithm, securityLevel);
+                
+                const results = crypto.benchmarkPerformance(10);
+                
+                document.getElementById('benchmarkResults').classList.remove('hidden');
+                
+                // Create benchmark chart
+                const ctx = document.getElementById('benchmarkChart').getContext('2d');
+                benchmarkChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: results.map(r => `Iteration ${r.iteration + 1}`),
+                        datasets: [{
+                            label: 'Keypair Generation (ms)',
+                            data: results.map(r => r.keypair_generation_ms),
+                            backgroundColor: 'rgba(75, 192, 192, 0.8)'
+                        }, {
+                            label: 'Encryption (ms)',
+                            data: results.map(r => r.encryption_ms),
+                            backgroundColor: 'rgba(153, 102, 255, 0.8)'
+                        }, {
+                            label: 'Decryption (ms)',
+                            data: results.map(r => r.decryption_ms),
+                            backgroundColor: 'rgba(255, 159, 64, 0.8)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: 'white'
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    color: 'white'
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    color: 'white'
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                }
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                alert('Benchmark failed: ' + error);
+            }
+        }
+
+        // AI Network functions
+        function registerModel() {
+            const modelName = document.getElementById('modelName').value;
+            const modelType = document.getElementById('modelType').value;
+            const privacyLevel = document.getElementById('privacyLevel').value;
+            
+            if (!modelName) {
+                alert('Please enter a model name');
+                return;
+            }
+            
+            // Simulate model registration
+            alert(`Model "${modelName}" registered successfully!\nType: ${modelType}\nPrivacy: ${privacyLevel}`);
+        }
+
+        // Blockchain functions
+        function connectContract() {
+            const contractAddress = document.getElementById('contractAddress').value;
+            
+            if (!contractAddress) {
+                alert('Please enter a contract address');
+                return;
+            }
+            
+            // Simulate contract connection
+            document.getElementById('totalModels').textContent = '24';
+            document.getElementById('activeRounds').textContent = '3';
+            document.getElementById('quantumLevel').textContent = '256-bit';
+            document.getElementById('contractInfo').classList.remove('hidden');
+            
+            alert('Connected to contract successfully!');
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            initWasm();
+            initPerformanceChart();
+        });
+    </script>
+</body>
+</html>
